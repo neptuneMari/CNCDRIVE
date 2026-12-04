@@ -60,7 +60,7 @@ export const Products = () => {
     const total = filteredProducts.length;
     const onlyBrand = filters.brands.length === 1 ? filters.brands[0] : "";
     const onlyCategory = filters.categories.length === 1 ? filters.categories[0] : "";
-    // "Fanuc, Siemens e Yaskawa": junta até 3 marcas no título.
+
     const brandList =
         filters.brands.length > 1 && filters.brands.length <= 3
             ? `${filters.brands.slice(0, -1).join(", ")} e ${filters.brands[filters.brands.length - 1]}`
@@ -71,7 +71,7 @@ export const Products = () => {
           ? `Peças ${brandList}`
           : onlyCategory || (filters.search ? `Resultados para "${filters.search}"` : "Todas as peças");
 
-    // Com a gaveta de filtros aberta no celular, a página de trás não rola.
+
     useEffect(() => {
         if (!isDrawerOpen) return;
         const previous = document.body.style.overflow;
@@ -84,7 +84,7 @@ export const Products = () => {
         };
     }, [isDrawerOpen]);
 
-    // Etiquetas dos filtros escolhidos: clicar no "x" tira só aquele.
+
     const chips: { key: string; label: string; remove: () => void }[] = [
         ...(filters.search ? [{ key: "busca", label: `"${filters.search}"`, remove: () => setValue("busca", "") }] : []),
         ...([

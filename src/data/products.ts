@@ -1,8 +1,8 @@
 import type { Product } from "../types";
 
-// Catálogo LOCAL, usado só quando o Supabase ainda não está configurado
-// (sem o arquivo .env.local). Com o Supabase ativo, os produtos vêm do banco
-// e são cadastrados pelo painel /admin — não é preciso mexer aqui.
+
+
+
 export const products: Product[] = [
     {
         id: 1,

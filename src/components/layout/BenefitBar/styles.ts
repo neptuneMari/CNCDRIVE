@@ -15,8 +15,8 @@ export const List = styled.ul`
     padding: 14px 0;
     list-style: none;
 
-    /* No celular vira uma faixa única que desliza para o lado,
-       em vez de ocupar meia tela antes do conteúdo. */
+
+
     ${media.tablet} {
         display: flex;
         gap: 22px;

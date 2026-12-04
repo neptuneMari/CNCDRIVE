@@ -14,5 +14,5 @@ export interface CartContextValue {
     closeCart: () => void;
 }
 
-// Começa como null: se alguém usar o hook fora do Provider, o erro aparece na hora.
+
 export const CartContext = createContext<CartContextValue | null>(null);

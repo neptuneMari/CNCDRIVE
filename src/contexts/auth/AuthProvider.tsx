@@ -6,15 +6,15 @@ import { supabase } from "../../lib/supabase";
 import { AuthContext } from "./AuthContext";
 import type { AuthContextValue } from "./AuthContext";
 
-// Confere na tabela "admins" se este usuário pode mexer no catálogo.
+
 const checkIsAdmin = async (userId: string): Promise<boolean> => {
     if (!supabase) return false;
     const { data } = await supabase.from("admins").select("user_id").eq("user_id", userId).maybeSingle();
     return Boolean(data);
 };
 
-// Login do painel. Fica só em volta das rotas /admin, então o site público
-// não carrega nada de autenticação.
+
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [user, setUser] = useState<User | null>(null);
     const [isAdmin, setIsAdmin] = useState(false);
@@ -31,9 +31,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
         supabase.auth.getSession().then(({ data }) => applyUser(data.session?.user ?? null));
 
-        // Mantém o estado certo ao entrar, sair ou quando a sessão é renovada.
+
         const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-            // setTimeout evita chamar o Supabase de dentro do próprio callback dele.
+
             setTimeout(() => applyUser(session?.user ?? null), 0);
         });
 

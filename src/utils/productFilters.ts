@@ -2,7 +2,7 @@ import type { Product, ProductCondition } from "../types";
 import { normalizeText } from "./format";
 import { isSoldOut } from "./stock";
 
-// "Disponibilidade": atalhos que se somam (todos os marcados precisam valer).
+
 export type AvailabilityOption = "em-estoque" | "com-preco" | "fora-de-linha";
 
 export type SortOption = "relevancia" | "menor-preco" | "maior-preco" | "nome";
@@ -17,7 +17,7 @@ export interface ProductFilterState {
     maxPrice?: number;
 }
 
-// Grupo de filtro que pode ser ignorado ao contar as opções daquele mesmo grupo.
+
 export type FacetKey = "brands" | "categories" | "conditions" | "availability";
 
 const availabilityTests: Record<AvailabilityOption, (product: Product) => boolean> = {
@@ -31,11 +31,11 @@ const matchesSearch = (product: Product, term: string): boolean => {
     const text = normalizeText(
         [product.code, product.name, product.brand, product.category, product.description].join(" ")
     );
-    // Cada palavra digitada precisa aparecer (a ordem não importa): "fanuc servo" acha "Servo ... Fanuc".
+
     return term.split(/\s+/).every((word) => text.includes(word));
 };
 
-// Aplica todos os filtros. "ignore" deixa um grupo de fora, para contar as opções dele.
+
 export const filterProducts = (products: Product[], filters: ProductFilterState, ignore?: FacetKey): Product[] => {
     const term = normalizeText(filters.search.trim());
     const hasPriceRange = filters.minPrice !== undefined || filters.maxPrice !== undefined;
@@ -57,7 +57,7 @@ export const filterProducts = (products: Product[], filters: ProductFilterState,
             return false;
         }
         if (hasPriceRange) {
-            // Com faixa de preço, peças "sob consulta" saem da lista.
+
             if (product.price === undefined) return false;
             if (filters.minPrice !== undefined && product.price < filters.minPrice) return false;
             if (filters.maxPrice !== undefined && product.price > filters.maxPrice) return false;
@@ -67,7 +67,7 @@ export const filterProducts = (products: Product[], filters: ProductFilterState,
 };
 
 export const sortProducts = (products: Product[], sort: SortOption): Product[] => {
-    // Produtos sem preço vão para o fim nas ordenações por preço.
+
     const priceOf = (price: number | undefined, fallback: number) => price ?? fallback;
 
     switch (sort) {
@@ -82,7 +82,7 @@ export const sortProducts = (products: Product[], sort: SortOption): Product[] =
     }
 };
 
-// Quantas peças cada opção traria, considerando os OUTROS filtros já escolhidos.
+
 export const countBy = <T extends string>(
     products: Product[],
     filters: ProductFilterState,
@@ -101,7 +101,7 @@ export const countBy = <T extends string>(
 export const availabilityValues = (product: Product): AvailabilityOption[] =>
     (Object.keys(availabilityTests) as AvailabilityOption[]).filter((option) => availabilityTests[option](product));
 
-// "3.490,50", "3490" ou "R$ 3.490" → 3490.5. Texto vazio ou inválido → undefined.
+
 export const parsePriceInput = (text: string | null): number | undefined => {
     if (!text) return undefined;
     const clean = text.replace(/[R$\s.]/g, "").replace(",", ".");

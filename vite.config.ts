@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 
 type SitemapProduct = { slug: string; updatedAt?: string }
 
-// Lista local (src/data/products.ts), usada quando o Supabase não responde.
+
 const readLocalSlugs = (): SitemapProduct[] => {
   try {
     const source = readFileSync(new URL('./src/data/products.ts', import.meta.url), 'utf8')
@@ -15,11 +15,11 @@ const readLocalSlugs = (): SitemapProduct[] => {
   }
 }
 
-// Páginas fixas do site (as de produto entram automaticamente).
+
 const STATIC_ROUTES = ['/', '/produtos', '/servicos', '/sobre', '/contato', '/politicas']
 
-// Endereço público do site, usado no card do WhatsApp, no sitemap e no robots.txt.
-// Ordem: VITE_SITE_URL (.env) → domínio da Vercel → domínio da Netlify → localhost.
+
+
 const resolveSiteUrl = (env: Record<string, string>): string => {
   const url =
     env.VITE_SITE_URL ||
@@ -29,7 +29,7 @@ const resolveSiteUrl = (env: Record<string, string>): string => {
   return url.replace(/\/+$/, '')
 }
 
-// Lista os produtos ativos direto do Supabase; sem banco configurado, usa a lista local.
+
 const fetchProductSlugs = async (env: Record<string, string>): Promise<SitemapProduct[]> => {
   const url = env.VITE_SUPABASE_URL
   const key = env.VITE_SUPABASE_ANON_KEY
@@ -54,10 +54,10 @@ const fetchProductSlugs = async (env: Record<string, string>): Promise<SitemapPr
 const seoPlugin = (siteUrl: string, env: Record<string, string>): Plugin => ({
   name: 'cncdrive-seo',
 
-  // Troca __SITE_URL__ no index.html pelo endereço real.
+
   transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', siteUrl),
 
-  // Na publicação, gera robots.txt e sitemap.xml dentro de dist/.
+
   async generateBundle() {
     this.emitFile({
       type: 'asset',
@@ -85,7 +85,7 @@ const seoPlugin = (siteUrl: string, env: Record<string, string>): Plugin => ({
   },
 })
 
-// https://vite.dev/config/
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const siteUrl = resolveSiteUrl(env)
@@ -95,8 +95,8 @@ export default defineConfig(({ mode }) => {
     build: {
       rolldownOptions: {
         output: {
-          // Separa as bibliotecas em arquivos próprios: o navegador guarda em cache
-          // e, a cada atualização do site, só baixa de novo o código da loja.
+
+
           codeSplitting: {
             groups: [
               { name: "react", test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/ },

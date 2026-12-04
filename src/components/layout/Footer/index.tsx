@@ -82,7 +82,7 @@ export const Footer = () => (
                 © {new Date().getFullYear()} {(COMPANY.legalName || COMPANY.name).replace(/\.$/, "")}. Todos os direitos reservados.
                 {COMPANY.cnpj && <span> CNPJ {COMPANY.cnpj}.</span>}
             </p>
-            {/* Entrada discreta para quem cadastra os produtos (leva ao painel). */}
+
             <StaffLink to="/admin" rel="nofollow" title="Entrar como administrador">
                 <Lock size={13} aria-hidden="true" />
                 Administrador

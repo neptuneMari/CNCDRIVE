@@ -13,7 +13,7 @@ interface StockAlertFormProps {
     product: Product;
 }
 
-// Peça esgotada: o cliente deixa nome e WhatsApp, e a equipe vê a lista no painel.
+
 export const StockAlertForm = ({ product }: StockAlertFormProps) => {
     const [name, setName] = useState("");
     const [phone, setPhone] = useState("");
@@ -43,7 +43,7 @@ export const StockAlertForm = ({ product }: StockAlertFormProps) => {
             await createStockAlert(product, name, phone);
             setState("done");
         } catch {
-            // Banco ainda sem a tabela de avisos: oferece o WhatsApp no lugar.
+
             setState("fallback");
         }
     };

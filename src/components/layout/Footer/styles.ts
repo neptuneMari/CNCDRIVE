@@ -135,7 +135,7 @@ export const Bottom = styled.div`
     text-align: center;
 `;
 
-// Quase invisível de propósito: quem é da equipe sabe que está ali.
+
 export const StaffLink = styled(Link)`
     display: inline-flex;
     align-items: center;

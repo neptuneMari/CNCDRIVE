@@ -12,8 +12,8 @@ interface BrandShowcaseProps {
     limit?: number;
 }
 
-// Vitrine de uma marca específica ("FANUC — Aproveite já!" na referência).
-// Se a marca não tiver produtos cadastrados, o componente não aparece.
+
+
 export const BrandShowcase = ({ brand, limit = 4 }: BrandShowcaseProps) => {
     const { products } = useProducts();
     const manufacturer = manufacturers.find(({ name }) => name === brand);

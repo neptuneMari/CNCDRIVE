@@ -25,8 +25,8 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-// Textos fixos do site separados dos componentes.
-// Assim a página fica focada em "como mostrar" e este arquivo em "o que mostrar".
+
+
 
 interface InfoItem {
     icon: LucideIcon;
@@ -100,7 +100,7 @@ export const companyActivities: InfoItem[] = [
     { icon: PackageSearch, title: "Fornecimento", text: "Peças novas, seminovas e reparadas" },
 ];
 
-// Em que estado a peça pode vir. Cada uma é informada no anúncio do produto.
+
 export const partConditions: InfoItem[] = [
     { icon: PackageCheck, title: "Novas", text: "Sem uso, direto da embalagem." },
     { icon: PackageOpen, title: "Seminovas", text: "Pouco uso, revisadas antes da venda." },
@@ -110,7 +110,7 @@ export const partConditions: InfoItem[] = [
     { icon: History, title: "Fora de linha", text: "Modelos que o fabricante não produz mais." },
 ];
 
-// As quatro situações em que o cliente chega até a gente.
+
 export const customerSituations: InfoItem[] = [
     { icon: Search, title: "Preciso trocar uma peça", text: "Você manda o código e a gente diz se tem, o estado e o preço." },
     { icon: History, title: "Minha peça saiu de linha", text: "A gente procura componentes antigos e descontinuados para você." },
@@ -118,7 +118,7 @@ export const customerSituations: InfoItem[] = [
     { icon: Factory, title: "Preciso de alguém aqui", text: "Manutenção corretiva ou preventiva direto na sua empresa." },
 ];
 
-// Explicação rápida das peças mais comuns, para quem não é da área técnica.
+
 export const partGlossary: InfoItem[] = [
     { icon: Settings2, title: "Servo drive", text: "Comanda o servomotor: controla velocidade, posição e força (torque)." },
     { icon: RotateCw, title: "Servomotor", text: "Motor de movimento preciso, que leva os eixos da máquina ao ponto certo." },
@@ -128,6 +128,5 @@ export const partGlossary: InfoItem[] = [
     { icon: ScanLine, title: "Encoder", text: "Sensor que informa ao comando a posição e a velocidade do motor." },
 ];
 
-// Marcas atendidas que não têm cartão próprio na página de serviços.
-export const extraBrands = ["Danfoss", "Schneider", "SEM", "Reliance", "Voges", "Fuji", "Moeller"];
 
+export const extraBrands = ["Danfoss", "Schneider", "SEM", "Reliance", "Voges", "Fuji", "Moeller"];

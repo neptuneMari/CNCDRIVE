@@ -5,7 +5,7 @@ import { formatPrice, normalizeText } from "./format";
 import { buildOrderMessage } from "./order";
 import { getCartSubtotal, getInstallmentValue, getPixPrice } from "./pricing";
 
-// Produto "de mentira" para os testes não dependerem do catálogo real.
+
 const createProduct = (overrides: Partial<Product> = {}): Product => ({
     id: 1,
     slug: "produto-teste",
@@ -21,7 +21,7 @@ const createProduct = (overrides: Partial<Product> = {}): Product => ({
 
 describe("format", () => {
     it("formata valores em reais", () => {
-        // O "\u00a0" é o espaço "não separável" que o Intl usa depois do R$.
+
         expect(formatPrice(1234.5)).toBe("R$\u00a01.234,50");
     });
 

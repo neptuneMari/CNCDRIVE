@@ -8,14 +8,14 @@ import { Grid, SkeletonCard } from "./styles";
 interface ProductGridProps {
     products: Product[];
     columns?: 3 | 4;
-    // Cartão extra no fim da grade (ex.: "Não achou? Manda foto").
+
     extra?: ReactNode;
 }
 
 export const ProductGrid = ({ products, columns = 4, extra }: ProductGridProps) => {
     const { status } = useProducts();
 
-    // Enquanto o catálogo chega do banco, mostra "cartões fantasmas" no lugar.
+
     if (status === "loading") {
         return (
             <Grid $columns={columns} aria-busy="true" aria-label="Carregando produtos">

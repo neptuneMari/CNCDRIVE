@@ -153,8 +153,8 @@ export const manufacturers: Manufacturer[] = [
     },
 ];
 
-// Marcas que aparecem direto no menu (como na referência cncshop).
-// As demais aparecem só nas páginas de marcas e serviços.
+
+
 const MAIN_BRAND_NAMES = ["Fanuc", "Siemens", "Mitsubishi Electric", "Okuma", "Heidenhain", "Romi", "Yaskawa"];
 
 export const mainBrands = manufacturers.filter(({ name }) => MAIN_BRAND_NAMES.includes(name));

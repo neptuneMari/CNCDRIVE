@@ -11,7 +11,7 @@ interface CtaBannerProps {
     whatsappMessage?: string;
 }
 
-// Chamada para ação reaproveitada no fim das páginas.
+
 export const CtaBanner = ({
     title,
     description,

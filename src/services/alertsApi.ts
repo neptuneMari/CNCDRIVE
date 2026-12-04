@@ -1,7 +1,7 @@
 import { supabase } from "../lib/supabase";
 import type { Product } from "../types";
 
-// Pedidos de "Me avise quando chegar" (tabela stock_alerts).
+
 export interface StockAlert {
     id: number;
     product_id: number | null;
@@ -13,7 +13,7 @@ export interface StockAlert {
     created_at: string;
 }
 
-// Deixa só os números e aceita com ou sem o 55 do Brasil.
+
 export const normalizePhone = (text: string): string => {
     const digits = text.replace(/\D/g, "");
     return digits.length >= 12 && digits.startsWith("55") ? digits.slice(2) : digits;
@@ -29,7 +29,7 @@ const requireClient = () => {
 };
 
 export const createStockAlert = async (product: Product, customerName: string, phone: string): Promise<void> => {
-    // Sem "select" depois: o visitante pode criar o aviso, mas não ler a tabela.
+
     const { error } = await requireClient().from("stock_alerts").insert({
         product_id: product.id,
         product_name: product.name,
@@ -43,7 +43,7 @@ export const createStockAlert = async (product: Product, customerName: string, p
     }
 };
 
-// ----- Painel -----
+
 
 const adminError = (message: string) =>
     new Error(

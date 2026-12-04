@@ -23,7 +23,7 @@ export const AdminProducts = () => {
     const [visibility, setVisibility] = useState<VisibilityFilter>("todos");
     const [busyId, setBusyId] = useState<number | null>(null);
 
-    // Mensagem vinda do formulário ("Produto salvo!").
+
     const [notice, setNotice] = useState<string>((location.state as { notice?: string } | null)?.notice ?? "");
 
     useEffect(() => {

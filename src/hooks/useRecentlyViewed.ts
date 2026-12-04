@@ -1,6 +1,6 @@
 import { useMemo, useSyncExternalStore } from "react";
 
-// Lembra os últimos produtos que a pessoa abriu (só no navegador dela).
+
 const KEY = "cncdrive:vistos";
 const EVENT = "cncdrive:vistos";
 const MAX = 12;
@@ -28,7 +28,7 @@ export const recordView = (slug: string) => {
         localStorage.setItem(KEY, JSON.stringify(list));
         window.dispatchEvent(new Event(EVENT));
     } catch {
-        // Navegador sem localStorage (modo privado antigo): só não lembra.
+        return;
     }
 };
 

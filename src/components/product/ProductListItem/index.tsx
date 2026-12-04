@@ -11,8 +11,8 @@ import { ProductImage } from "../ProductImage";
 import { ProductPrice } from "../ProductPrice";
 import { Actions, Badges, Code, Info, Row, Stock, Thumb } from "./styles";
 
-// Linha do catálogo no modo "lista": código e marca bem à vista,
-// para quem procura peça pela plaqueta.
+
+
 export const ProductListItem = ({ product }: { product: Product }) => {
     const { addItem } = useCart();
     const { slug, name, brand, code, image, price, condition, discontinued, category } = product;

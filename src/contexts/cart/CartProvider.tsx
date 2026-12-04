@@ -15,8 +15,8 @@ interface StoredItem {
     quantity: number;
 }
 
-// Salvamos só id + quantidade. Ao carregar, buscamos o produto atualizado
-// no catálogo: se o preço mudar, o carrinho já mostra o valor novo.
+
+
 const loadCart = (products: Product[]): CartItem[] => {
     try {
         const stored: StoredItem[] = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
@@ -35,7 +35,7 @@ const saveCart = (items: CartItem[]): void => {
         const data: StoredItem[] = items.map(({ product, quantity }) => ({ productId: product.id, quantity }));
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch {
-        // Navegação anônima ou armazenamento cheio: o carrinho só não fica salvo.
+        return;
     }
 };
 
@@ -48,10 +48,10 @@ export const CartProvider = ({ children }: CartProviderProps) => {
     const [items, dispatch] = useReducer(cartReducer, []);
     const hydrated = useRef(false);
 
-    // O catálogo pode vir do banco (assíncrono): só restauramos o carrinho
-    // salvo depois que os produtos chegam, para pegar preços atualizados.
+
+
     useEffect(() => {
-        // Se o catálogo falhar, nem restaura nem salva: o carrinho guardado fica intacto.
+
         if (status !== "ready" || hydrated.current) return;
         hydrated.current = true;
         dispatch({ type: "HYDRATE", items: loadCart(products) });
@@ -60,7 +60,7 @@ export const CartProvider = ({ children }: CartProviderProps) => {
     const [isOpen, setIsOpen] = useState(false);
 
     useEffect(() => {
-        // Antes de restaurar, não sobrescreve o que está salvo com um carrinho vazio.
+
         if (hydrated.current) saveCart(items);
     }, [items]);
 
@@ -81,8 +81,8 @@ export const CartProvider = ({ children }: CartProviderProps) => {
     const openCart = useCallback(() => setIsOpen(true), []);
     const closeCart = useCallback(() => setIsOpen(false), []);
 
-    // useMemo evita criar um objeto novo a cada render,
-    // o que faria todos os consumidores do contexto renderizarem de novo.
+
+
     const value = useMemo<CartContextValue>(
         () => ({
             items,

@@ -22,7 +22,7 @@ import { Alert, Field, FieldGrid, Input, PageHeader, Panel, Select, Textarea } f
 import { ChoiceField } from "./ChoiceField";
 import { Checkbox, FormLayout, PhotoBox, PreviewBox, StickyActions } from "./styles";
 
-// Categorias comuns de peças CNC, para a lista já começar útil.
+
 const DEFAULT_CATEGORIES = [
     "Baterias",
     "Cabos e conectores",
@@ -50,14 +50,14 @@ interface FormState {
     category: string;
     description: string;
     condition: ProductCondition | "";
-    onRequest: boolean; // "sob consulta"
-    price: string; // texto, para aceitar "3.490,00"
+    onRequest: boolean;
+    price: string;
     pixDiscount: string;
     installmentCount: string;
     section: ProductSection | "";
     isActive: boolean;
     slug: string;
-    stock: string; // vazio = não controlar
+    stock: string;
     discontinued: boolean;
 }
 
@@ -97,7 +97,7 @@ const rowToForm = (row: ProductRow): FormState => ({
     discontinued: row.discontinued ?? false,
 });
 
-// Aceita "3490", "3.490,00", "3490.5" e "R$ 3.490,00".
+
 const parsePrice = (text: string): number | null => {
     const clean = text.replace(/[R$\s]/g, "");
     if (!clean) return null;
@@ -124,7 +124,7 @@ export const AdminProductForm = () => {
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
 
-    // Foto: arquivo novo escolhido (ainda não enviado) e se a atual deve ser removida.
+
     const [newImage, setNewImage] = useState<File | null>(null);
     const [removeImage, setRemoveImage] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -151,14 +151,14 @@ export const AdminProductForm = () => {
             .finally(() => setLoading(false));
     }, [id]);
 
-    // Sugestões para os campos de marca e categoria (a pessoa pode digitar uma nova).
+
     const brandOptions = useMemo(() => mergeSorted(manufacturers.map(({ name }) => name), brands), [brands]);
     const categoryOptions = useMemo(() => mergeSorted(DEFAULT_CATEGORIES, categories), [categories]);
 
     const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
         setForm((current) => {
             const next = { ...current, [key]: value };
-            // O endereço (slug) acompanha nome + marca até a pessoa editar à mão.
+
             if (!slugTouched && (key === "name" || key === "brand")) {
                 next.slug = slugify(`${next.name} ${next.brand}`);
             }
@@ -184,7 +184,7 @@ export const AdminProductForm = () => {
     const currentImage = newImagePreview || (removeImage ? "" : original?.image_url ?? "");
     const price = form.onRequest ? null : parsePrice(form.price);
 
-    // Produto "montado" a partir do formulário, para a prévia do card.
+
     const previewProduct: Product = {
         id: original?.id ?? 0,
         slug: form.slug || "previa",
@@ -238,12 +238,12 @@ export const AdminProductForm = () => {
                 image_url: imageUrl,
                 section: form.section || null,
                 is_active: form.isActive,
-                // Mesmo cuidado do estoque: só envia se marcado ou se o banco já tem a coluna.
+
                 ...(form.discontinued || (original && "discontinued" in original)
                     ? { discontinued: form.discontinued }
                     : {}),
-                // Só envia o estoque se foi preenchido (ou se o banco já tem a coluna),
-                // assim o painel continua funcionando antes da atualização do banco.
+
+
                 ...(form.stock.trim() !== "" || (original && "stock" in original)
                     ? { stock: form.stock.trim() === "" ? null : Math.max(0, toInt(form.stock, 0)) }
                     : {}),
@@ -251,7 +251,7 @@ export const AdminProductForm = () => {
 
             const saved = original ? await updateProduct(original.id, input) : await createProduct(input);
 
-            // Foto antiga trocada ou removida: apaga do armazenamento.
+
             if (original?.image_url && original.image_url !== saved.image_url) {
                 await removeProductImage(original.image_url);
             }

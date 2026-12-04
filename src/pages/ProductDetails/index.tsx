@@ -60,12 +60,12 @@ const ProductView = ({ slug }: ProductViewProps) => {
     const product = getProductBySlug(slug);
     const viewedSlugs = useRecentlyViewed();
 
-    // Guarda esta peça em "Você olhou recentemente".
+
     useEffect(() => {
         if (product) recordView(product.slug);
     }, [product]);
 
-    // Enquanto o catálogo carrega do banco, ainda não dá para dizer "não encontrado".
+
     if (!product && status === "loading") {
         return (
             <Section>
@@ -85,7 +85,7 @@ const ProductView = ({ slug }: ProductViewProps) => {
     const soldOut = stockStatus === "esgotado";
     const canBuy = price !== undefined && !soldOut;
 
-    // "Quem viu esta, viu também": mesma marca primeiro, depois mesma categoria.
+
     const relatedProducts = products
         .filter((item) => item.id !== product.id && (item.category === category || item.brand === brand))
         .sort((a, b) => Number(b.brand === brand) - Number(a.brand === brand))
@@ -220,8 +220,8 @@ const ProductView = ({ slug }: ProductViewProps) => {
     );
 };
 
-// A "key" faz o React recriar o componente ao trocar de produto,
-// zerando estados internos (como a quantidade escolhida).
+
+
 export const ProductDetails = () => {
     const { slug = "" } = useParams();
 

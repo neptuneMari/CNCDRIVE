@@ -8,7 +8,7 @@ interface SectionHeadingProps {
     light?: boolean;
 }
 
-// Título padrão de seção: evita repetir eyebrow + h2 + parágrafo em cada página.
+
 export const SectionHeading = ({
     eyebrow,
     title,

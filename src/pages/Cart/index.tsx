@@ -33,7 +33,7 @@ export const Cart = () => {
     const { items, subtotal, updateQuantity, removeItem, clearCart } = useCart();
     const [customer, setCustomer] = useState<CustomerInfo>(initialCustomer);
 
-    // Um único handler para todos os campos: o "name" do input diz qual chave atualizar.
+
     const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = event.target;
         setCustomer((current) => ({ ...current, [name]: value }));

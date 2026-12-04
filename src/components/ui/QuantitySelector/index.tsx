@@ -8,7 +8,7 @@ interface QuantitySelectorProps {
     onChange: (value: number) => void;
     label: string;
     size?: "sm" | "md";
-    max?: number; // ex.: quantidade em estoque
+    max?: number;
 }
 
 export const QuantitySelector = ({ value, onChange, label, size = "md", max = MAX_QUANTITY }: QuantitySelectorProps) => (

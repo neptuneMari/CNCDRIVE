@@ -5,7 +5,7 @@ import type { Manufacturer } from "../../../types";
 import { buildWhatsAppUrl } from "../../../utils/whatsapp";
 import { Card, ContactLink, Description, EquipmentList, LogoBox, MoreButton } from "./styles";
 
-// Quantos equipamentos aparecem antes do "Ver todos" (lista longa deixava a página enorme).
+
 const VISIBLE_ITEMS = 4;
 
 interface ManufacturerCardProps {

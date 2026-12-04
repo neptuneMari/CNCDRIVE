@@ -11,7 +11,7 @@ interface PageHeroProps {
     children?: ReactNode;
 }
 
-// Faixa de topo usada nas páginas internas (Sobre, Serviços, Contato...).
+
 export const PageHero = ({ eyebrow, title, description, children }: PageHeroProps) => (
     <Hero>
         <Container>

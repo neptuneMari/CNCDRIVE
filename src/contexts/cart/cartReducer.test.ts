@@ -4,7 +4,7 @@ import { products } from "../../data/products";
 import type { CartItem } from "../../types";
 import { cartReducer, MAX_QUANTITY } from "./cartReducer";
 
-// Padrão AAA: Arrange (prepara), Act (executa), Assert (confere).
+
 const [productA, productB] = products;
 
 describe("cartReducer", () => {

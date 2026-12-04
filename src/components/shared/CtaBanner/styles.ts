@@ -8,7 +8,7 @@ export const Banner = styled.section`
     background: ${theme.colors.primary};
     color: ${theme.colors.white};
 
-    /* Faixa de segurança amarelo/grafite no topo. */
+
     &::before {
         content: "";
         position: absolute;
@@ -41,7 +41,7 @@ export const Inner = styled.div`
         line-height: 1.7;
     }
 
-    /* Botão amarelo da logo sobre o vermelho: máximo destaque. */
+
     a {
         flex-shrink: 0;
         background: ${theme.gradients.gold};

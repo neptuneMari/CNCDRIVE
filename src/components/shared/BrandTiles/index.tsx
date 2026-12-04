@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { getBrandUrl, mainBrands } from "../../../data/manufacturers";
 import { Grid, Tile } from "./styles";
 
-// Grade de marcas clicáveis: atalho direto para o catálogo filtrado.
+
 export const BrandTiles = () => (
     <Grid>
         {mainBrands.map(({ name, logo }) => (

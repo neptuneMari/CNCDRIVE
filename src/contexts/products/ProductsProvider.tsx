@@ -10,8 +10,8 @@ import type { CatalogStatus, ProductsContextValue } from "./ProductsContext";
 
 const uniqueSorted = (values: string[]) => [...new Set(values)].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
-// Carrega o catálogo UMA vez e entrega para o site inteiro.
-// Com Supabase configurado, lê do banco; sem ele, usa a lista local.
+
+
 export const ProductsProvider = ({ children }: { children: ReactNode }) => {
     const [products, setProducts] = useState<Product[]>(isSupabaseConfigured ? [] : localProducts);
     const [status, setStatus] = useState<CatalogStatus>(isSupabaseConfigured ? "loading" : "ready");
@@ -39,7 +39,7 @@ export const ProductsProvider = ({ children }: { children: ReactNode }) => {
         };
     }, [version]);
 
-    // Usado pelo painel depois de salvar, para o site mostrar a mudança na hora.
+
     const reload = useCallback(() => setVersion((current) => current + 1), []);
 
     const value = useMemo<ProductsContextValue>(

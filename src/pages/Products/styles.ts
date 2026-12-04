@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { media, theme } from "../../styles/theme";
 
-// ---------- Cabeçalho compacto da página ----------
+
 
 export const PageHead = styled.div`
     padding: 22px 0 18px;
@@ -46,7 +46,7 @@ export const Breadcrumb = styled.nav`
     }
 `;
 
-// ---------- Lateral de filtros + resultados ----------
+
 
 export const Layout = styled.div`
     display: grid;
@@ -200,7 +200,7 @@ export const Results = styled.div`
     min-width: 0;
 `;
 
-// ---------- Barra acima dos produtos ----------
+
 
 const control = `
     height: 44px;
@@ -340,7 +340,7 @@ export const ViewToggle = styled.div`
         color: ${theme.colors.accent};
     }
 
-    /* No celular a grade já vira uma coluna: o botão de lista só ocuparia espaço. */
+
     ${media.mobile} {
         display: none;
     }
@@ -398,7 +398,7 @@ export const ListView = styled.ul`
     list-style: none;
 `;
 
-// Último cartão da lista: pedido de ajuda pelo WhatsApp.
+
 export const HelpCard = styled.a`
     display: flex;
     flex-direction: column;
@@ -478,7 +478,7 @@ export const EmptyState = styled.div`
     }
 `;
 
-// ---------- Gaveta de filtros (celular e tablet) ----------
+
 
 export const FilterDrawer = styled.div`
     position: fixed;

@@ -9,7 +9,7 @@ const backgrounds: Record<SectionTone, string> = {
     dark: theme.colors.dark,
 };
 
-// Espaçamento vertical padrão das seções, com cor de fundo opcional.
+
 export const Section = styled.section<{ $tone?: SectionTone }>`
     padding: 80px 0;
     background: ${({ $tone = "white" }) => backgrounds[$tone]};

@@ -142,7 +142,7 @@ export const PolicyLink = styled.a`
     text-underline-offset: 3px;
 `;
 
-// "&&" vence o estilo geral dos parágrafos da página.
+
 export const StockLine = styled.p<{ $status: "esgotado" | "ultima" | "disponivel" }>`
     && {
         color: ${({ $status }) =>
@@ -175,7 +175,7 @@ export const RowTitle = styled.h2`
     font-size: clamp(26px, 3vw, 34px);
 `;
 
-// Explica o estado da peça logo abaixo do nome.
+
 export const ConditionNote = styled.div`
     display: flex;
     flex-direction: column;

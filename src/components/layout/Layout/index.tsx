@@ -7,12 +7,12 @@ import { Footer } from "../Footer";
 import { Header } from "../Header";
 import { WhatsAppFloat } from "../WhatsAppFloat";
 
-// Estrutura comum a todas as páginas. O <Outlet /> é onde
-// o React Router encaixa a página da rota atual.
+
+
 export const Layout = () => {
     const { pathname } = useLocation();
 
-    // Ao trocar de página, volta para o topo (o navegador não faz isso sozinho em SPAs).
+
     useEffect(() => {
         window.scrollTo({ top: 0 });
     }, [pathname]);

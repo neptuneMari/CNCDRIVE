@@ -1,7 +1,7 @@
 import styled, { css } from "styled-components";
 import { media, theme } from "../../styles/theme";
 
-// Peças visuais compartilhadas pelas telas do painel /admin.
+
 
 export const Shell = styled.div`
     display: flex;
@@ -198,7 +198,7 @@ export const Field = styled.label`
         font-weight: 700;
     }
 
-    /* Quando o Field é uma <div> com um <label> dentro (campo + botão). */
+
     > label {
         display: flex;
         flex-direction: column;
@@ -279,7 +279,7 @@ export const StatusPill = styled.span<{ $active: boolean }>`
     }
 `;
 
-// Tela centralizada (login, carregando, sem permissão).
+
 export const CenterScreen = styled.div`
     display: grid;
     place-items: center;

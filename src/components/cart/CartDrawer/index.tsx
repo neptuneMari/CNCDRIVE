@@ -27,8 +27,8 @@ export const CartDrawer = () => {
     const { items, isOpen, closeCart, updateQuantity, removeItem, subtotal, totalItems } = useCart();
     const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-    // Efeitos colaterais ao abrir: travar a rolagem da página,
-    // focar o botão de fechar e permitir fechar com a tecla Esc.
+
+
     useEffect(() => {
         if (!isOpen) {
             return;
@@ -44,7 +44,7 @@ export const CartDrawer = () => {
         document.addEventListener("keydown", handleKeyDown);
         closeButtonRef.current?.focus();
 
-        // Função de limpeza: desfaz tudo quando o drawer fecha.
+
         return () => {
             document.body.style.overflow = "";
             document.removeEventListener("keydown", handleKeyDown);

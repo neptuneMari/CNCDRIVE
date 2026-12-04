@@ -1,14 +1,14 @@
 import type { CartItem, Product } from "../../types";
 
-// useReducer: todas as regras de "como o carrinho muda" ficam aqui,
-// em uma função pura e fácil de testar, longe dos componentes.
+
+
 
 export type CartAction =
     | { type: "ADD_ITEM"; product: Product; quantity: number }
     | { type: "UPDATE_QUANTITY"; productId: number; quantity: number }
     | { type: "REMOVE_ITEM"; productId: number }
     | { type: "CLEAR" }
-    // Restaura o carrinho salvo depois que o catálogo carrega.
+
     | { type: "HYDRATE"; items: CartItem[] };
 
 export const MAX_QUANTITY = 99;

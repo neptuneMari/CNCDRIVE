@@ -13,7 +13,7 @@ export const Wrapper = styled.div<{ $align: "left" | "center"; $light: boolean }
         line-height: 1.12;
     }
 
-    /* Em fundo escuro, o "olho" do título fica amarelo. */
+
     ${({ $light }) => $light && `> span { color: ${theme.colors.accent}; }`}
 
     p {
@@ -35,7 +35,7 @@ export const Eyebrow = styled.span`
     letter-spacing: 1.5px;
     text-transform: uppercase;
 
-    /* Barrinha amarela + vermelha: as duas cores da logo. */
+
     &::before {
         content: "";
         width: 28px;

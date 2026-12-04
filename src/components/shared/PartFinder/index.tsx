@@ -23,8 +23,8 @@ const matches = (product: Product, brand: string, category: string, code: string
     return (!brand || product.brand === brand) && (!category || product.category === category) && (!term || text.includes(term));
 };
 
-// "Ache sua peça em 3 passos": marca → tipo de peça → código da plaqueta.
-// No fim mostra quantas peças existem e, se não tiver nenhuma, leva ao WhatsApp.
+
+
 export const PartFinder = ({ onClose }: PartFinderProps) => {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const navigate = useNavigate();
@@ -35,8 +35,8 @@ export const PartFinder = ({ onClose }: PartFinderProps) => {
     const [category, setCategory] = useState<string | null>(null);
     const [code, setCode] = useState("");
 
-    // Abre como janela (modal). Não fecha na limpeza do efeito: o React, em
-    // desenvolvimento, monta duas vezes e isso fecharia a janela na hora.
+
+
     useEffect(() => {
         const dialog = dialogRef.current;
         if (dialog && !dialog.open) dialog.showModal();
@@ -51,7 +51,7 @@ export const PartFinder = ({ onClose }: PartFinderProps) => {
         const extra = Object.keys(brandCounts)
             .filter((name) => !known.some((item) => item.name === name))
             .map((name) => ({ name, logo: "" }));
-        // Marcas com peças no site primeiro.
+
         return [...known, ...extra].sort((a, b) => (brandCounts[b.name] ?? 0) - (brandCounts[a.name] ?? 0));
     }, [brandCounts]);
 

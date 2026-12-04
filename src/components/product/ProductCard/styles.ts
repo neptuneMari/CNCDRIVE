@@ -12,7 +12,7 @@ export const Card = styled.article`
     background: ${theme.colors.white};
     transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
 
-    /* Faixa amarela que acende no topo do card ao passar o mouse. */
+
     &::before {
         content: "";
         position: absolute;
@@ -49,7 +49,7 @@ export const ImageArea = styled.div`
         border-radius: 0;
     }
 
-    /* No celular (1 coluna), a foto mais baixa evita rolar demais. */
+
     @media (max-width: 400px) {
         > div {
             aspect-ratio: 4 / 3;
@@ -61,7 +61,7 @@ export const ImageArea = styled.div`
     }
 `;
 
-// Selo de estado (Novo / Seminovo / Reparado) sobre a foto.
+
 export const Tag = styled.div`
     position: absolute;
     top: 12px;
@@ -123,7 +123,7 @@ export const Name = styled.h3`
         text-decoration: none;
         transition: color 0.2s ease;
 
-        /* Link "esticado": cobre o card inteiro, então qualquer clique abre o produto. */
+
         &::after {
             content: "";
             position: absolute;
@@ -147,7 +147,7 @@ export const Name = styled.h3`
 
 export const Actions = styled.div`
     position: relative;
-    z-index: 2; /* fica acima do link esticado */
+    z-index: 2;
     display: flex;
     gap: 8px;
     margin-top: auto;
@@ -192,7 +192,7 @@ export const DetailsHint = styled.span`
     }
 `;
 
-// Selo vermelho para o que acabou de chegar.
+
 export const NewBadge = styled.span`
     padding: 4px 10px;
     border-radius: ${theme.radius.sm};
@@ -204,7 +204,7 @@ export const NewBadge = styled.span`
     text-transform: uppercase;
 `;
 
-// Selo amarelo com o desconto no PIX, no canto da foto.
+
 export const PixBadge = styled.span`
     position: absolute;
     top: 12px;
@@ -218,7 +218,7 @@ export const PixBadge = styled.span`
     box-shadow: ${theme.shadow.sm};
 `;
 
-// "Última unidade" em vermelho; "Esgotado" fica escuro.
+
 export const StockBadge = styled.span<{ $tone: "last" | "out" }>`
     padding: 4px 10px;
     border-radius: ${theme.radius.sm};

@@ -52,8 +52,8 @@ export const Badge = styled.span`
     font-weight: 600;
 `;
 
-// "Plaqueta" com a logo do fabricante e o código da peça,
-// usada enquanto o produto não tem foto própria.
+
+
 export const BrandPlaceholder = styled.div<{ $size: keyof typeof sizes }>`
     display: flex;
     flex-direction: column;

@@ -1,7 +1,7 @@
-// Textos da página /politicas.
-// ATENÇÃO: revise com a empresa (e, se possível, com um advogado ou contador)
-// antes de publicar. Os prazos legais citados são os mínimos do Código de
-// Defesa do Consumidor; a empresa pode oferecer condições melhores.
+
+
+
+
 
 export interface PolicySection {
     id: string;

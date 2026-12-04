@@ -9,9 +9,9 @@ interface ButtonProps {
     $size?: "md" | "lg";
 }
 
-// Um único botão para o site inteiro, com variações por prop.
-// O "$" (transient prop) impede que a prop vá parar no HTML.
-// Use `as={Link}` para links internos ou `as="a"` para links externos.
+
+
+
 const variants = {
     primary: css`
         background: ${theme.gradients.red};
@@ -24,7 +24,7 @@ const variants = {
             box-shadow: 0 8px 22px rgb(215 25 32 / 32%);
         }
     `,
-    // Amarelo da logo: para a ação mais importante em fundos escuros.
+
     accent: css`
         background: ${theme.gradients.gold};
         border-color: ${theme.colors.accentDark};

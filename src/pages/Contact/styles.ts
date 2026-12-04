@@ -42,7 +42,7 @@ export const InfoCard = styled.div`
         font-size: 15px;
     }
 
-    /* O endereço já tem ícone próprio; aqui o cartão já mostra um. */
+
     address svg {
         display: none;
     }

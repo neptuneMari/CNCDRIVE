@@ -28,8 +28,8 @@ interface Option {
     count: number;
 }
 
-// Monta as opções de um grupo: só aparecem as que trazem alguma peça
-// (ou as que já estão marcadas, para poder desmarcar).
+
+
 const buildOptions = <T extends string>(
     counts: Map<T, number>,
     selected: string[],
@@ -80,7 +80,7 @@ export const FilterPanel = ({ products, filters, onToggle, onPriceChange }: Filt
     const formatInput = (value?: number) => (value === undefined ? "" : String(value).replace(".", ","));
     const [min, setMin] = useState(formatInput(filters.minPrice));
     const [max, setMax] = useState(formatInput(filters.maxPrice));
-    // Se os filtros mudarem por fora (ex.: "Limpar filtros"), os campos acompanham.
+
     const [lastRange, setLastRange] = useState([filters.minPrice, filters.maxPrice]);
     if (lastRange[0] !== filters.minPrice || lastRange[1] !== filters.maxPrice) {
         setLastRange([filters.minPrice, filters.maxPrice]);

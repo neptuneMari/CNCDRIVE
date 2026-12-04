@@ -7,7 +7,7 @@ import { getPixPrice } from "../../utils/pricing";
 import { isSoldOut } from "../../utils/stock";
 import { StockPanel } from "./styles";
 
-// Em vez de um enfeite, o topo mostra o que tem de verdade no estoque agora.
+
 export const HeroStockPanel = () => {
     const { products, status } = useProducts();
     const latest = products.filter((product) => !isSoldOut(product)).slice(0, 5);

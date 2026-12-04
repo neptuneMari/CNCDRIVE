@@ -16,6 +16,6 @@ export const getInstallmentValue = ({ price, installmentCount }: Product): numbe
     return price / installmentCount;
 };
 
-// Soma apenas os itens com preço definido; os "sob consulta" ficam de fora.
+
 export const getCartSubtotal = (items: CartItem[]): number =>
     items.reduce((total, { product, quantity }) => total + (product.price ?? 0) * quantity, 0);

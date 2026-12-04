@@ -75,7 +75,7 @@ export const PhotoBox = styled.div`
     }
 `;
 
-// A prévia é só para olhar: os botões do card não funcionam aqui.
+
 export const PreviewBox = styled.div`
     max-width: 300px;
     margin: 0 auto;

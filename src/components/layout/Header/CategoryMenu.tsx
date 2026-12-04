@@ -12,7 +12,7 @@ interface CategoryMenuProps {
     onOpenFinder: () => void;
 }
 
-// Menu "Todas as categorias": tipo de peça, problema e marca num lugar só.
+
 export const CategoryMenu = ({ onClose, onOpenFinder }: CategoryMenuProps) => {
     const { products, categories } = useProducts();
     const countOf = (category: string) => products.filter((product) => product.category === category).length;

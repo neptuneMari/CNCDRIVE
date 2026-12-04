@@ -29,7 +29,7 @@ export const Contact = () => {
     const [form, setForm] = useState<ContactForm>(initialForm);
     const [showErrors, setShowErrors] = useState(false);
 
-    // Valores derivados: calculados a partir do estado, sem precisar de outro useState.
+
     const errors = {
         name: form.name.trim() ? "" : "Informe seu nome.",
         message: form.message.trim().length >= 10 ? "" : "Descreva o que precisa (mínimo 10 caracteres).",

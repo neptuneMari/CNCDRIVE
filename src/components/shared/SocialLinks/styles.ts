@@ -28,7 +28,7 @@ export const List = styled.ul`
             background: ${theme.colors.accent};
         }
 
-        /* A cor vai direto no ícone: o estilo dos links do rodapé deixava ele amarelo no fundo amarelo. */
+
         &:hover svg,
         &:focus-visible svg {
             color: ${theme.colors.dark};

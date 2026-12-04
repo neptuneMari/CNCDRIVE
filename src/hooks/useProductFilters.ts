@@ -8,12 +8,12 @@ import { useProducts } from "./useProducts";
 
 export type { SortOption } from "../utils/productFilters";
 
-// Grupos com várias opções marcadas: cada uma vira um ?marca=...&marca=... na URL.
+
 export type ListParam = "marca" | "categoria" | "estado" | "so";
 export type ViewMode = "grade" | "lista";
 
-// Os filtros ficam na URL (?busca=...&marca=...).
-// Vantagem: o link pode ser compartilhado e o botão "voltar" do navegador funciona.
+
+
 export const useProductFilters = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const { products } = useProducts();
@@ -43,7 +43,7 @@ export const useProductFilters = () => {
             { replace: true }
         );
 
-    // Para busca, ordem, vista e preço: um valor só (vazio apaga).
+
     const setValue = (key: "busca" | "ordem" | "ver" | "min" | "max", value: string) =>
         update((next) => (value ? next.set(key, value) : next.delete(key)));
 
@@ -63,7 +63,7 @@ export const useProductFilters = () => {
             else next.delete("max");
         });
 
-    // Limpa os filtros, mas mantém a ordenação e o jeito de ver (grade/lista).
+
     const clearFilters = () =>
         update((next) => {
             ["busca", "marca", "categoria", "estado", "so", "min", "max"].forEach((key) => next.delete(key));

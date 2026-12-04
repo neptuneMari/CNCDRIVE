@@ -48,9 +48,9 @@ const navigationItems = [
 const quoteUrl = buildWhatsAppUrl("Olá! Gostaria de solicitar um orçamento à CNCDRIVE.");
 const outOfLineUrl = buildWhatsAppUrl("Olá! Estou procurando uma peça que já saiu de linha. Vou mandar a foto da etiqueta.");
 
-// Topo de loja em duas linhas:
-// 1) grafite: logo, busca grande, WhatsApp do técnico, painel e carrinho;
-// 2) vermelha: "Todas as categorias", páginas e o atalho de peça fora de linha.
+
+
+
 export const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
@@ -64,7 +64,7 @@ export const Header = () => {
     const closeMenu = () => setIsMenuOpen(false);
     const closeCategories = () => setIsCategoriesOpen(false);
 
-    // Trocou de página: fecha os menus (guardando a última rota, sem efeito).
+
     const [lastPath, setLastPath] = useState(pathname);
     if (lastPath !== pathname) {
         setLastPath(pathname);
@@ -72,7 +72,7 @@ export const Header = () => {
         setIsCategoriesOpen(false);
     }
 
-    // Fecha o menu de categorias ao clicar fora ou apertar Esc.
+
     useEffect(() => {
         if (!isCategoriesOpen) return;
         const handleClick = (event: MouseEvent) => {
@@ -95,7 +95,7 @@ export const Header = () => {
     };
 
     const navLinks = navigationItems.map(({ label, to }) => (
-        // "end" faz o "Início" ficar ativo só na home, e não em todas as rotas.
+
         <NavLink key={to} to={to} end={to === "/"} onClick={closeMenu}>
             {label}
         </NavLink>
@@ -118,7 +118,7 @@ export const Header = () => {
                     <Brand as={Link} to="/" aria-label={`${COMPANY.name} - página inicial`} onClick={closeMenu}>
                         <img src="/logo-cncdrive.webp" alt="" width={52} height={52} />
                         <span>
-                            {/* "CNC" em branco e "DRIVE" em amarelo, como as letras da logo. */}
+
                             <BrandName>
                                 {COMPANY.name.slice(0, 3)}
                                 <em>{COMPANY.name.slice(3)}</em>

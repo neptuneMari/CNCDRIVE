@@ -46,7 +46,7 @@ const heroStats = [
 
 export const Home = () => {
     const { products, categories, status } = useProducts();
-    // Número real, contado do banco: peças à venda agora (as esgotadas não entram).
+
     const availableCount = products.filter((product) => !isSoldOut(product)).length;
     const stats = [
         status === "ready" && availableCount > 0

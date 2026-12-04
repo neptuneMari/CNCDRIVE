@@ -16,7 +16,7 @@ import { Products } from "./pages/Products";
 import { Services } from "./pages/Services";
 import { GlobalStyles } from "./styles/GlobalStyles";
 
-// O painel /admin só é baixado por quem abre o painel: o site da loja fica mais leve.
+
 const AdminLayout = lazy(() => import("./pages/admin/AdminLayout").then((m) => ({ default: m.AdminLayout })));
 const AdminProducts = lazy(() => import("./pages/admin/AdminProducts").then((m) => ({ default: m.AdminProducts })));
 const AdminProductForm = lazy(() =>
@@ -29,9 +29,9 @@ const AdminLoading = () => (
     <p style={{ padding: 48, textAlign: "center", fontFamily: "Inter, sans-serif" }}>Carregando painel…</p>
 );
 
-// App só monta os "provedores" e as rotas.
-// Todas as rotas filhas de <Layout> ganham Header, Footer e carrinho.
-// As rotas /admin têm layout próprio (painel), sem o visual da loja.
+
+
+
 export const App = () => (
     <ProductsProvider>
         <CartProvider>

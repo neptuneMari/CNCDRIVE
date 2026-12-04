@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { COMPANY } from "../../../config/company";
 import { List } from "./styles";
 
-// Ícones de marca desenhados aqui (a biblioteca de ícones não traz logos de empresas).
+
 const icons: Record<keyof typeof COMPANY.social, { label: string; path: ReactNode }> = {
     instagram: {
         label: "Instagram",

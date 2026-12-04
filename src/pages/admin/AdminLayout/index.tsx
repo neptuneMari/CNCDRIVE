@@ -10,7 +10,7 @@ import { useAuth } from "../../../hooks/useAuth";
 import { isSupabaseConfigured } from "../../../lib/supabase";
 import { Alert, AuthCard, CenterScreen, Field, Input, Main, Shell, TopBar, TopBarActions, TopBarInner } from "../styles";
 
-// O painel não deve aparecer no Google.
+
 const NoIndex = () => (
     <>
         <title>{`Painel | ${COMPANY.name}`}</title>

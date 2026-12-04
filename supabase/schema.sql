@@ -1,15 +1,15 @@
--- =====================================================================
--- CNCDRIVE — banco de dados do catálogo de produtos (Supabase)
---
--- Como usar: no painel do Supabase, abra "SQL Editor", cole este arquivo
--- inteiro e clique em "Run". Pode rodar de novo sem problema: ele não
--- duplica nada que já exista.
--- =====================================================================
 
 
--- ---------------------------------------------------------------------
--- 1. Tabela de produtos
--- ---------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
 create table if not exists public.products (
     id                bigint generated always as identity primary key,
     slug              text not null unique,           -- vira a URL: /produtos/<slug>
@@ -32,7 +32,7 @@ create table if not exists public.products (
 create index if not exists products_brand_idx on public.products (brand);
 create index if not exists products_category_idx on public.products (category);
 
--- Atualiza "updated_at" sozinho a cada edição.
+
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
@@ -49,10 +49,10 @@ create trigger products_set_updated_at
     for each row execute function public.set_updated_at();
 
 
--- ---------------------------------------------------------------------
--- 2. Quem pode administrar o catálogo
---    Só usuários listados aqui conseguem criar, editar ou apagar produtos.
--- ---------------------------------------------------------------------
+
+
+
+
 create table if not exists public.admins (
     user_id    uuid primary key references auth.users (id) on delete cascade,
     created_at timestamptz not null default now()
@@ -69,11 +69,11 @@ as $$
 $$;
 
 
--- ---------------------------------------------------------------------
--- 3. Regras de segurança (Row Level Security)
---    Visitantes: só LEEM produtos ativos.
---    Administradores: leem tudo e podem criar, editar e apagar.
--- ---------------------------------------------------------------------
+
+
+
+
+
 alter table public.products enable row level security;
 alter table public.admins enable row level security;
 
@@ -98,17 +98,17 @@ create policy "Admins apagam produtos"
     on public.products for delete
     using (public.is_admin());
 
--- Cada usuário só consegue ver se ELE MESMO é admin (o painel usa isso).
+
 drop policy if exists "Usuário vê o próprio cadastro de admin" on public.admins;
 create policy "Usuário vê o próprio cadastro de admin"
     on public.admins for select
     using (user_id = auth.uid());
 
 
--- ---------------------------------------------------------------------
--- 4. Fotos dos produtos (Storage)
---    Pasta pública para exibir no site; só admins enviam ou apagam.
--- ---------------------------------------------------------------------
+
+
+
+
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('product-images', 'product-images', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
 on conflict (id) do nothing;
@@ -129,9 +129,9 @@ create policy "Admins apagam fotos"
     using (bucket_id = 'product-images' and public.is_admin());
 
 
--- ---------------------------------------------------------------------
--- 5. Produtos que já estavam no site (só entram se ainda não existirem)
--- ---------------------------------------------------------------------
+
+
+
 insert into public.products
     (slug, code, name, brand, category, description, condition, price, pix_discount, installment_count, section)
 values
@@ -144,17 +144,3 @@ values
     ('regulador-de-filtro-festo', 'LF/LFR-D-M', 'Regulador de filtro', 'Festo', 'Pneumática', 'Componente para filtragem e regulagem pneumática.', null, 2270.5, 0, 1, 'destaques'),
     ('teclado-painel-operador-robodrill-fanuc', 'A04B-0102-C211#ENG', 'Teclado painel operador ROBODRILL', 'Fanuc', 'Painéis de operador', 'Teclado de operação para equipamentos ROBODRILL.', null, 10355, 0, 1, 'destaques')
 on conflict (slug) do nothing;
-
-
--- ---------------------------------------------------------------------
--- 6. Dar acesso de administrador a uma pessoa
---    Primeiro crie o usuário em Authentication > Users > "Add user"
---    (com e-mail e senha). Depois troque o e-mail abaixo e rode só
---    este comando:
---
---    insert into public.admins (user_id)
---    select id from auth.users where email = 'email-da-pessoa@exemplo.com'
---    on conflict do nothing;
--- ---------------------------------------------------------------------
-
--- Estoque e "Me avise quando chegar": veja supabase/atualizacao-estoque-avisos.sql

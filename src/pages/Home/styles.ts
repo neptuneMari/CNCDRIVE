@@ -8,7 +8,7 @@ export const Hero = styled.section`
     background: ${theme.colors.dark};
     color: ${theme.colors.white};
 
-    /* Faixa amarelo/grafite de "zona de segurança" no rodapé do hero. */
+
     &::after {
         content: "";
         position: absolute;
@@ -73,7 +73,7 @@ export const HeroActions = styled.div`
     gap: 12px 22px;
     margin-top: 30px;
 
-    /* WhatsApp como link simples ao lado do botão principal (um destaque só). */
+
     > a:not([class]) {
         display: inline-flex;
         align-items: center;
@@ -209,7 +209,7 @@ export const ServiceGrid = styled.div`
     }
 `;
 
-// Coluna simples com filete no topo: informação em lista, não em "cartão".
+
 export const ServiceCard = styled.article`
     padding: 18px 0 24px;
     border-top: 3px solid ${theme.colors.dark};
@@ -288,7 +288,7 @@ export const ValueList = styled.ul`
     }
 `;
 
-// Título de seção alinhado à esquerda com o "Ver tudo" na direita (padrão de loja).
+
 export const RowHeading = styled.div`
     display: flex;
     align-items: flex-end;
@@ -428,13 +428,13 @@ export const PromoCard = styled.a<{ $tone: "gold" | "dark" }>`
     }
 `;
 
-// Subtítulo dentro do bloco "marca + tipo de peça".
+
 export const SubHeading = styled.h3`
     margin: 40px 0 18px;
     font-size: 20px;
 `;
 
-// Lista das últimas peças, ao lado do título do topo.
+
 export const StockPanel = styled.aside`
     border: 1px solid rgb(255 255 255 / 14%);
     border-radius: ${theme.radius.md};

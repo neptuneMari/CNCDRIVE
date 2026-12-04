@@ -46,7 +46,7 @@ export const CartTable = styled.table`
         vertical-align: middle;
     }
 
-    /* No celular a tabela vira uma lista de cartões. */
+
     ${media.tablet} {
         thead {
             display: none;

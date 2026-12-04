@@ -2,8 +2,8 @@ import { Link } from "react-router";
 import styled from "styled-components";
 import { media, theme } from "../../../styles/theme";
 
-// Topo de loja em duas linhas: grafite (logo, busca, contato, carrinho)
-// e vermelha (categorias e páginas), com as cores da logo.
+
+
 export const HeaderBar = styled.header`
     position: sticky;
     top: 0;
@@ -13,7 +13,7 @@ export const HeaderBar = styled.header`
     box-shadow: 0 6px 24px rgb(0 0 0 / 18%);
 `;
 
-// ---------- Linha 1: grafite ----------
+
 
 export const MainRow = styled.div`
     border-bottom: 1px solid rgb(255 255 255 / 6%);
@@ -172,7 +172,7 @@ export const SearchForm = styled.form`
     }
 `;
 
-// Bloco com ícone + duas linhas (rótulo pequeno e valor), usado no contato, painel e carrinho.
+
 const infoBlock = `
     display: inline-flex;
     flex-shrink: 0;
@@ -336,7 +336,7 @@ export const IconButton = styled.button`
     }
 `;
 
-// ---------- Linha 2: faixa vermelha ----------
+
 
 export const NavRow = styled.div`
     background: ${theme.colors.primary};
@@ -455,7 +455,7 @@ export const OutOfLineLink = styled.a`
     }
 `;
 
-// ---------- Menu "Todas as categorias" ----------
+
 
 export const MenuPanel = styled.div`
     position: absolute;
@@ -550,7 +550,7 @@ export const BrandTile = styled(Link)`
         object-fit: contain;
     }
 
-    /* Esses dois arquivos têm muita sobra em volta do desenho. */
+
     img[data-brand="Heidenhain"] {
         transform: scale(3);
     }
@@ -603,7 +603,7 @@ export const MenuFooter = styled.div`
     }
 `;
 
-// ---------- Menu do celular ----------
+
 
 export const QuoteLink = styled.a`
     display: inline-flex;

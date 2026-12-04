@@ -1,9 +1,9 @@
-// Tokens de design: cores, medidas e sombras usadas no site inteiro.
-// Importar daqui evita "números mágicos" espalhados pelos componentes.
+
+
 
 export const theme = {
-    // Paleta tirada da logo: círculo vermelho, letras amarelo-dourado
-    // com contorno branco e anel prateado.
+
+
     colors: {
         primary: "#d71920",
         primaryDark: "#b0141a",
@@ -24,7 +24,7 @@ export const theme = {
     },
     fonts: {
         body: `Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`,
-        // Fonte condensada e forte nos títulos: visual industrial, como placas de máquina.
+
         display: `"Barlow Semi Condensed", Inter, "Segoe UI", sans-serif`,
     },
     radius: {
@@ -38,13 +38,13 @@ export const theme = {
         md: "0 14px 34px rgb(16 24 40 / 10%)",
         glow: "none",
     },
-    // Cores chapadas (sem degradê): o visual fica mais sóbrio e menos "gerado".
+
     gradients: {
         gold: "#ffc20e",
         red: "#d71920",
         steel: "#d5d8dd",
     },
-    // Faixa diagonal amarelo/grafite, estilo "zona de segurança" industrial.
+
     hazardStripe:
         "repeating-linear-gradient(-45deg, #ffc20e 0 14px, #121317 14px 28px)",
     breakpoints: {

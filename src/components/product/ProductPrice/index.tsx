@@ -8,12 +8,12 @@ interface ProductPriceProps {
     size?: "md" | "lg";
 }
 
-// Como na referência (cncshop): o valor no PIX ganha destaque,
-// e o valor cheio/parcelado aparece logo abaixo.
+
+
 export const ProductPrice = ({ product, size = "md" }: ProductPriceProps) => {
     const { price, pixDiscount, installmentCount } = product;
 
-    // Retorno antecipado (early return): trata o caso mais simples primeiro.
+
     if (price === undefined) {
         return (
             <Wrapper>

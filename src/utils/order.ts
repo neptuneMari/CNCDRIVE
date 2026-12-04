@@ -8,7 +8,7 @@ export interface CustomerInfo {
     notes: string;
 }
 
-// Transforma o carrinho em uma mensagem organizada para o WhatsApp.
+
 export const buildOrderMessage = (items: CartItem[], customer?: Partial<CustomerInfo>): string => {
     const lines = items.map(({ product, quantity }, index) => {
         const price = product.price !== undefined

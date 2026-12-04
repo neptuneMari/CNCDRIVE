@@ -29,8 +29,8 @@ interface ProductCardProps {
     product: Product;
 }
 
-// Card mais limpo: o card inteiro leva aos detalhes (link "esticado" no nome)
-// e há só UMA ação principal, com o WhatsApp como apoio.
+
+
 export const ProductCard = ({ product }: ProductCardProps) => {
     const { addItem } = useCart();
     const { slug, name, brand, code, image, price, condition, discontinued, section, pixDiscount } = product;

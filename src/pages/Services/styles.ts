@@ -95,8 +95,8 @@ export const ManufacturersGrid = styled.div`
     }
 `;
 
-// Grade de cartões pequenos (condições das peças e "conheça as peças").
-// Lista em colunas com divisórias (estado das peças e "conheça as peças").
+
+
 export const MiniGrid = styled.ul`
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

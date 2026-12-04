@@ -11,12 +11,12 @@ interface ChoiceFieldProps {
     value: string;
     options: string[];
     onChange: (value: string) => void;
-    newLabel: string; // ex.: "+ Cadastrar nova marca"
+    newLabel: string;
     newPlaceholder: string;
 }
 
-// Lista de escolha com a opção de cadastrar um valor novo.
-// Mais fácil que digitar: evita "Fanuc", "FANUC" e "fanuc" virarem 3 marcas.
+
+
 export const ChoiceField = ({ label, value, options, onChange, newLabel, newPlaceholder }: ChoiceFieldProps) => {
     const [typingNew, setTypingNew] = useState(Boolean(value) && !options.includes(value));
 

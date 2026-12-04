@@ -9,10 +9,10 @@ import { Arrow, Track, Wrapper } from "./styles";
 
 interface ProductCarouselProps {
     products: Product[];
-    label: string; // nome da fileira, para leitores de tela
+    label: string;
 }
 
-// Fileira de produtos que desliza para o lado (setas no computador, dedo no celular).
+
 export const ProductCarousel = ({ products, label }: ProductCarouselProps) => {
     const { status } = useProducts();
     const trackRef = useRef<HTMLUListElement>(null);

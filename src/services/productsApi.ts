@@ -1,7 +1,7 @@
 import { PRODUCT_IMAGES_BUCKET, supabase } from "../lib/supabase";
 import type { Product, ProductCondition, ProductSection } from "../types";
 
-// Formato da linha no banco (snake_case, como no SQL).
+
 export interface ProductRow {
     id: number;
     slug: string;
@@ -17,18 +17,18 @@ export interface ProductRow {
     image_url: string | null;
     section: ProductSection | null;
     is_active: boolean;
-    // Coluna criada pelo supabase/atualizacao-estoque-avisos.sql (pode não existir ainda).
+
     stock?: number | null;
-    // Coluna criada pelo supabase/atualizacao-estado-pecas.sql (pode não existir ainda).
+
     discontinued?: boolean;
     created_at?: string;
     updated_at?: string;
 }
 
-// O que o formulário do painel envia (sem id e datas, que o banco cria).
+
 export type ProductInput = Omit<ProductRow, "id" | "created_at" | "updated_at">;
 
-// Converte a linha do banco para o formato que o site já usa.
+
 export const rowToProduct = (row: ProductRow): Product => ({
     id: row.id,
     slug: row.slug,
@@ -54,7 +54,7 @@ const requireClient = () => {
     return supabase;
 };
 
-// Mensagens do banco traduzidas para algo que a pessoa do painel entenda.
+
 const friendlyError = (error: { message: string; code?: string }): Error => {
     if (error.code === "23505") {
         return new Error("Já existe um produto com este endereço (slug). Mude o nome ou o slug.");
@@ -78,7 +78,7 @@ const friendlyError = (error: { message: string; code?: string }): Error => {
     return new Error(error.message);
 };
 
-// ----- Site público -----
+
 
 export const fetchActiveProducts = async (): Promise<Product[]> => {
     const { data, error } = await requireClient()
@@ -91,7 +91,7 @@ export const fetchActiveProducts = async (): Promise<Product[]> => {
     return (data as ProductRow[]).map(rowToProduct);
 };
 
-// ----- Painel administrativo -----
+
 
 export const fetchAllProductRows = async (): Promise<ProductRow[]> => {
     const { data, error } = await requireClient()
@@ -132,12 +132,12 @@ export const deleteProduct = async (row: ProductRow): Promise<void> => {
     await removeProductImage(row.image_url);
 };
 
-// ----- Fotos -----
+
 
 const MAX_IMAGE_SIZE = 1600;
 
-// Reduz a foto do celular (que pode ter 5–10 MB) para no máximo 1600px em WebP.
-// O site fica rápido e o armazenamento gratuito rende muito mais.
+
+
 const compressImage = async (file: File): Promise<Blob> => {
     const bitmap = await createImageBitmap(file);
     const scale = Math.min(1, MAX_IMAGE_SIZE / Math.max(bitmap.width, bitmap.height));
@@ -169,7 +169,7 @@ export const uploadProductImage = async (file: File, slug: string): Promise<stri
     return client.storage.from(PRODUCT_IMAGES_BUCKET).getPublicUrl(path).data.publicUrl;
 };
 
-// Apaga a foto antiga do armazenamento (só se ela for do nosso bucket).
+
 export const removeProductImage = async (imageUrl: string | null | undefined): Promise<void> => {
     const marker = `/${PRODUCT_IMAGES_BUCKET}/`;
     if (!supabase || !imageUrl?.includes(marker)) return;

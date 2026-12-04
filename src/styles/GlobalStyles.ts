@@ -66,13 +66,13 @@ export const GlobalStyles = createGlobalStyle`
         color: inherit;
     }
 
-    /* Foco visível só para quem navega pelo teclado (acessibilidade). */
+
     :focus-visible {
         outline: 3px solid ${theme.colors.primary};
         outline-offset: 2px;
     }
 
-    /* Esconde visualmente, mas mantém o texto para leitores de tela. */
+
     .sr-only {
         position: absolute;
         width: 1px;
