@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Barcode, Clock, CreditCard, Lock, MessageCircle } from "lucide-react";
 
 import { COMPANY } from "../../../config/company";
+import { publicAsset } from "../../../utils/publicAsset";
 import { buildWhatsAppUrl } from "../../../utils/whatsapp";
 import { BusinessAddress } from "../../shared/BusinessAddress";
 import { SocialLinks } from "../../shared/SocialLinks";
@@ -25,7 +26,7 @@ export const Footer = () => (
         <Columns>
             <Column>
                 <FooterBrand>
-                    <img src="/logo-cncdrive.webp" alt="" width={48} height={48} />
+                    <img src={publicAsset("logo-cncdrive.webp")} alt="" width={48} height={48} />
                     <span>
                         {COMPANY.name.slice(0, 3)}
                         <em>{COMPANY.name.slice(3)}</em>

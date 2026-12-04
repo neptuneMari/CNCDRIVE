@@ -1,5 +1,6 @@
 import { COMPANY } from "../config/company";
 import type { Product } from "../types";
+import { publicAsset } from "./publicAsset";
 import { getPixPrice } from "./pricing";
 
 const getOrigin = (): string => (typeof window !== "undefined" ? window.location.origin : "");
@@ -13,7 +14,7 @@ export const buildLocalBusinessSchema = () => {
         name: COMPANY.name,
         description: "Peças, assistência técnica e retrofit para máquinas CNC.",
         url: getOrigin(),
-        logo: `${getOrigin()}/logo-cncdrive.webp`,
+        logo: `${getOrigin()}${publicAsset("logo-cncdrive.webp")}`,
 
         ...(COMPANY.cnpj && !COMPANY.cnpj.includes("X") ? { taxID: COMPANY.cnpj, legalName: COMPANY.legalName || COMPANY.name } : {}),
         telephone: `+${COMPANY.whatsappNumber}`,

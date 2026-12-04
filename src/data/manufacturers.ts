@@ -1,9 +1,10 @@
 import type { Manufacturer } from "../types";
+import { publicAsset } from "../utils/publicAsset";
 
 export const manufacturers: Manufacturer[] = [
     {
         name: "Fanuc",
-        logo: "/images/logos/fanuc.svg",
+        logo: publicAsset("images/logos/fanuc.svg"),
         description:
             "Manutenção e reparo de componentes eletrônicos e sistemas CNC Fanuc.",
         equipment: [
@@ -23,7 +24,7 @@ export const manufacturers: Manufacturer[] = [
     },
     {
         name: "Siemens",
-        logo: "/images/logos/siemens.svg",
+        logo: publicAsset("images/logos/siemens.svg"),
         description:
             "Atendimento a sistemas CNC, acionamentos e componentes Siemens.",
         equipment: [
@@ -49,7 +50,7 @@ export const manufacturers: Manufacturer[] = [
     },
     {
         name: "Yaskawa",
-        logo: "/images/logos/yaskawa.svg",
+        logo: publicAsset("images/logos/yaskawa.svg"),
         description:
             "Manutenção de inversores, servoacionamentos e motores Yaskawa.",
         equipment: [
@@ -64,7 +65,7 @@ export const manufacturers: Manufacturer[] = [
     },
     {
         name: "Fagor",
-        logo: "/images/logos/fagor.svg",
+        logo: publicAsset("images/logos/fagor.svg"),
         description:
             "Manutenção de comandos CNC e componentes de acionamento Fagor.",
         equipment: [
@@ -78,7 +79,7 @@ export const manufacturers: Manufacturer[] = [
     },
     {
         name: "Mitsubishi Electric",
-        logo: "/images/logos/mitsubishi-electric.svg",
+        logo: publicAsset("images/logos/mitsubishi-electric.svg"),
         description:
             "Manutenção e reparo de componentes eletrônicos e sistemas CNC Mitsubishi.",
         equipment: [
@@ -98,7 +99,7 @@ export const manufacturers: Manufacturer[] = [
     },
     {
         name: "Okuma",
-        logo: "/images/logos/okuma.svg",
+        logo: publicAsset("images/logos/okuma.svg"),
         description:
             "Manutenção de drives, fontes e motores para equipamentos Okuma.",
         equipment: [
@@ -111,42 +112,42 @@ export const manufacturers: Manufacturer[] = [
     },
     {
         name: "Romi",
-        logo: "/images/logos/romi.svg",
+        logo: publicAsset("images/logos/romi.svg"),
         description:
             "Atendimento a equipamentos e sistemas CNC utilizados em máquinas Romi.",
         equipment: ["Mach 8", "Mach 9", "Mach 10"],
     },
     {
         name: "Mazak",
-        logo: "/images/logos/mazak.svg",
+        logo: publicAsset("images/logos/mazak.svg"),
         description:
             "Suporte multimarca para componentes e sistemas de máquinas CNC Mazak.",
         equipment: [],
     },
     {
         name: "Heidenhain",
-        logo: "/images/logos/heidenhain.svg",
+        logo: publicAsset("images/logos/heidenhain.svg"),
         description:
             "Equipamentos de automação e medição Heidenhain.",
         equipment: ["Comandos CNC", "Encoders", "Réguas de medição"],
     },
     {
         name: "Duplomatic",
-        logo: "/images/logos/duplomatic.png",
+        logo: publicAsset("images/logos/duplomatic.png"),
         description:
             "Suporte a componentes Duplomatic, conforme modelo e disponibilidade.",
         equipment: [],
     },
     {
         name: "WEG",
-        logo: "/images/logos/weg.svg",
+        logo: publicAsset("images/logos/weg.svg"),
         description:
             "Motores e componentes WEG.",
         equipment: ["Motores elétricos", "Inversores de frequência", "Componentes de automação"],
     },
     {
         name: "ABB",
-        logo: "/images/logos/abb.svg",
+        logo: publicAsset("images/logos/abb.svg"),
         description:
             "Equipamentos industriais e acionamentos ABB.",
         equipment: ["Inversores de frequência", "Drives", "Motores"],

@@ -8,6 +8,7 @@ import { COMPANY } from "../../../config/company";
 import { AuthProvider } from "../../../contexts/auth/AuthProvider";
 import { useAuth } from "../../../hooks/useAuth";
 import { isSupabaseConfigured } from "../../../lib/supabase";
+import { publicAsset } from "../../../utils/publicAsset";
 import { Alert, AuthCard, CenterScreen, Field, Input, Main, Shell, TopBar, TopBarActions, TopBarInner } from "../styles";
 
 
@@ -18,7 +19,7 @@ const NoIndex = () => (
     </>
 );
 
-const Logo = () => <img src="/logo-cncdrive.webp" alt="" width={72} height={72} />;
+const Logo = () => <img src={publicAsset("logo-cncdrive.webp")} alt="" width={72} height={72} />;
 
 const NotConfigured = () => (
     <CenterScreen>
@@ -142,7 +143,7 @@ const AdminGate = () => {
             <TopBar>
                 <TopBarInner>
                     <Link to="/admin">
-                        <img src="/logo-cncdrive.webp" alt="" width={38} height={38} />
+                        <img src={publicAsset("logo-cncdrive.webp")} alt="" width={38} height={38} />
                         <span>
                             <strong>
                                 {COMPANY.name.slice(0, 3)}

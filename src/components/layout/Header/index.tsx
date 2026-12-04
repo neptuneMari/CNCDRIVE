@@ -9,6 +9,7 @@ import { shortcuts } from "../../../data/shortcuts";
 import { useCart } from "../../../hooks/useCart";
 import { usePartFinder } from "../../../hooks/usePartFinder";
 import { formatPrice } from "../../../utils/format";
+import { publicAsset } from "../../../utils/publicAsset";
 import { buildWhatsAppUrl } from "../../../utils/whatsapp";
 import { CategoryMenu } from "./CategoryMenu";
 import {
@@ -116,7 +117,7 @@ export const Header = () => {
                     </IconButton>
 
                     <Brand as={Link} to="/" aria-label={`${COMPANY.name} - página inicial`} onClick={closeMenu}>
-                        <img src="/logo-cncdrive.webp" alt="" width={52} height={52} />
+                        <img src={publicAsset("logo-cncdrive.webp")} alt="" width={52} height={52} />
                         <span>
 
                             <BrandName>
