@@ -35,7 +35,7 @@ const AdminLoading = () => (
 export const App = () => (
     <ProductsProvider>
         <CartProvider>
-            <BrowserRouter>
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
                 <GlobalStyles />
                 <Routes>
                     <Route

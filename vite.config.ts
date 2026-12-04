@@ -91,6 +91,7 @@ export default defineConfig(({ mode }) => {
   const siteUrl = resolveSiteUrl(env)
 
   return {
+    base: process.env.VITE_BASE_PATH || '/',
     plugins: [react(), seoPlugin(siteUrl, env)],
     build: {
       rolldownOptions: {
